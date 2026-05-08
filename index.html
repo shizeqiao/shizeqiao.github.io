@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简洁记账本</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>记账本</h1>
+      <p>记录开支与收入，自动计算当月总额</p>
+    </header>
+
+    <section class="summary-card">
+      <div>
+        <span>本月收入</span>
+        <strong id="total-income">¥0.00</strong>
+      </div>
+      <div>
+        <span>本月开支</span>
+        <strong id="total-expense">¥0.00</strong>
+      </div>
+      <div>
+        <span>结余</span>
+        <strong id="balance">¥0.00</strong>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>添加一条记录</h2>
+      <form id="entry-form">
+        <label>
+          类型
+          <select id="type" required>
+            <option value="income">收入</option>
+            <option value="expense">开支</option>
+          </select>
+        </label>
+
+        <label>
+          金额
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="例如 1000" required />
+        </label>
+
+        <label>
+          标签
+          <input id="tag" type="text" placeholder="例如 工资、餐饮、交通" required />
+        </label>
+
+        <label>
+          说明
+          <input id="note" type="text" placeholder="可选：薪资、午餐、公交等" />
+        </label>
+
+        <label>
+          日期
+          <input id="date" type="date" required />
+        </label>
+
+        <button type="submit">保存记录</button>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>记录列表</h2>
+        <button id="clear-all">清空所有</button>
+      </div>
+      <ul id="entry-list"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
